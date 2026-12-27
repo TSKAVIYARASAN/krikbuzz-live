@@ -1,0 +1,46 @@
+# Optional Redis + 2-instance Krikbuzz Live deployment (G1: scale WebSocket hub)
+services:
+  redis:
+    image: redis:7-alpine
+    ports:
+      - "6379:6379"
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 5s
+      timeout: 3s
+      retries: 5
+
+  api-1:
+    build: .
+    environment:
+      PORT: 3000
+      INSTANCE_ID: api-1
+      REDIS_URL: redis://redis:6379
+      SIMULATOR_ENABLED: "true"
+      DB_PATH: /app/data/krikbuzz.db
+    ports:
+      - "3000:3000"
+    volumes:
+      - krikbuzz_data:/app/data
+    depends_on:
+      redis:
+        condition: service_healthy
+
+  api-2:
+    build: .
+    environment:
+      PORT: 3001
+      INSTANCE_ID: api-2
+      REDIS_URL: redis://redis:6379
+      SIMULATOR_ENABLED: "false"
+      DB_PATH: /app/data/krikbuzz.db
+    ports:
+      - "3001:3001"
+    volumes:
+      - krikbuzz_data:/app/data
+    depends_on:
+      redis:
+        condition: service_healthy
+
+volumes:
+  krikbuzz_data:

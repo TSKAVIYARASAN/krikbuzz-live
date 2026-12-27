@@ -1,0 +1,25 @@
+{
+  "name": "krikbuzz-live",
+  "version": "1.0.0",
+  "description": "Krikbuzz Live — real-time cricket match centre with WebSockets, predictions, moderated chat, and grounded AI commentary/Q&A",
+  "main": "server/index.js",
+  "type": "commonjs",
+  "scripts": {
+    "start": "node --disable-warning=ExperimentalWarning server/index.js",
+    "dev": "node --watch --disable-warning=ExperimentalWarning server/index.js",
+    "start:instance1": "node --disable-warning=ExperimentalWarning server/index.js",
+    "start:instance2": "node --disable-warning=ExperimentalWarning -e \"process.env.PORT=process.env.PORT||'3001';process.env.SIMULATOR_ENABLED='false';require('./server/index.js')\"",
+    "test": "node --disable-warning=ExperimentalWarning --test tests/unit.test.js tests/contract.test.js",
+    "test:unit": "node --disable-warning=ExperimentalWarning --test tests/unit.test.js",
+    "test:contract": "node --disable-warning=ExperimentalWarning --test tests/contract.test.js",
+    "test:load": "node --disable-warning=ExperimentalWarning tests/load-50-clients.js"
+  },
+  "engines": {
+    "node": ">=22.5.0"
+  },
+  "dependencies": {
+    "express": "^4.21.2",
+    "redis": "^4.7.0",
+    "ws": "^8.18.0"
+  }
+}
